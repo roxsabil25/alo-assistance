@@ -1,0 +1,211 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f9ff 0%, #e3f2fd 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .continer {
+            width: 100%;
+            max-width: 600px;
+        }
+        
+        .form {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form h2 {
+            background: #1b5e20;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.8rem;
+            position: relative;
+        }
+        
+        .form h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #1589FF;
+            border-radius: 2px;
+        }
+        
+        form {
+            padding: 30px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #1b5e20;
+            display: flex;
+            align-items: center;
+        }
+        
+        .input-group label i {
+            margin-right: 10px;
+            color: #1589FF;
+        }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            color: #333;
+            transition: all 0.3s ease;
+            background-color: #f9f9f9;
+        }
+        
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #1589FF;
+            box-shadow: 0 0 0 3px rgba(21, 137, 255, 0.2);
+            background-color: white;
+        }
+        
+        input[type="text"]:disabled {
+            color: #555;
+            background-color: #f0f0f0;
+            cursor: not-allowed;
+        }
+        
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 43px;
+            color: #1589FF;
+        }
+        
+        .copy-btn {
+            position: absolute;
+            right: 10px;
+            top: 43px;
+            background: #1589FF;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .copy-btn:hover {
+            background: #0a70e0;
+            transform: scale(1.1);
+        }
+        
+        .bank-logo {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .bank-logo img {
+            height: 60px;
+            width: auto;
+        }
+        
+        .instructions {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 4px solid #1b5e20;
+        }
+        
+        .instructions h3 {
+            color: #1b5e20;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .instructions h3 i {
+            margin-right: 10px;
+        }
+        
+        .instructions ol {
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+            color: #555;
+        }
+        
+        .note {
+            background: #fff8e1;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 4px solid #ffc107;
+            color: #555;
+        }
+        
+        .note h3 {
+            color: #1b5e20;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .note h3 i {
+            margin-right: 10px;
+            color: #ffc107;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 600px) {
+            .form {
+                border-radius: 10px;
+            }
+            
+            form {
+                padding: 20px;
+            }
+            
+            .form h2 {
+                font-size: 1.5rem;
+                padding: 15px;
+            }
+            
+            input[type="text"] {
+                padding: 12px 12px 12px 40px;
+            }
+            
+            .input-icon {
+                top: 40px;
+            }
+            
+            .copy-btn {
+                top: 40px;
+            }
+        }

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALO Success Stories</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/photo.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Photo gallery</h1>
+            <p>Transforming lives through agricultural training and support</p>
+        </div>
+        
+        <div class="photos">
+
+              <% if (pic.length > 0) { %>
+ <% pic.forEach(function(p) { %>
+        
+	 <div class="photo">
+                <img src="<%= p.img %>" alt="Farmer in field">
+                <div class="dec"><%= p.dec %>"</div>
+            </div>
+    <% }) %>
+<% } else { %>
+    <p>No Story...</p>
+<% } %>
+            
+        </div>
+        
+        <div class="footer">
+            <p>© 2023 ALO Agricultural Program | <a href="#">Privacy Policy</a> | <a href="#">Contact Us</a></p>
+        </div>
+    </div>
+
+    <script>
+        // Add subtle interactive effects
+        document.addEventListener('DOMContentLoaded', function() {
+            const photos = document.querySelectorAll('.photo');
+            
+            photos.forEach(photo => {
+                photo.addEventListener('mouseenter', function() {
+                    this.style.zIndex = '10';
+                });
+                
+                photo.addEventListener('mouseleave', function() {
+                    this.style.zIndex = '1';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

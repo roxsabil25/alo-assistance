@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Gallery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/createPhoto.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Photo Gallery</h1>
+            <p>Add and manage your favorite photos</p>
+        </div>
+        
+        <form action="/create/photos" method="post">
+            <h2>Add New Photo</h2>
+            <input type="text" name="img" id="" placeholder="Image URL" required>
+            <input type="text" name="dec" id="" placeholder="Description" required>
+            <input type="submit" value="Add Photo">
+        </form>
+        
+        <div class="photos">
+
+             <% if (pic.length > 0) { %>
+ <% pic.forEach(function(p) { %>
+        
+	<div class="photo">
+                <img src="<%= p.img %>" alt="Nature">
+                <p><%= p.dec %></p>
+                <a href="/dltphoto/<%= p.id %>"><i class="fas fa-trash"></i> Delete</a>
+            </div>
+    <% }) %>
+<% } else { %>
+    <p>No Story...</p>
+<% } %>
+            
+            
+    </div>
+</body>
+</html>

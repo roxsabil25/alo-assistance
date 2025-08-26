@@ -1,0 +1,242 @@
+<%- include('partials/header', {title: 'My Website'}) %>
+
+<section class="hero">
+  <div class="heroImg">
+    <img id="heroImg" src="" alt="" />
+  </div>
+  <div class="heroBgColor">
+    <h2>Bringing Light to the Landless and Marginalized</h2>
+    <p>
+      Empowering landless, indigenous, and vulnerable communities in northwest
+      Bangladesh through development, rights advocacy, and support.
+    </p>
+    <button class="explore-button">Explore Our Work</button>
+    <a href="/donet" class="cta-button">Donate Now</a>
+    
+  </div>
+</section>
+
+<section class="aboutAlo">
+  <div class="container">
+    <div class="aboutAloContent">
+      <div class="aboutAloLeft">
+        <h2>About ALO</h2>
+        <p>
+          ALO (Assistance for Landless Organization) is a grassroots, nonprofit
+          organization working to protect and promote the rights, dignity, and
+          sustainable livelihoods of landless and marginalized people in
+          northwest Bangladesh. We believe in spreading the light of equity,
+          justice, and opportunity to those who need it most.
+        </p>
+      </div>
+      <div class="aboutAloRight">
+        <img
+          src="img/WhatsApp Image 2025-07-05 at 04.24.50_f842a367.jpg"
+          alt=""
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ourCorePrograms">
+  <div class="container">
+    <h2 class="core">Our Core Programs</h2>
+    <div class="ourCoreProgramsFlex">
+      <div class="Agriculture">
+        <div class="AgricultureHead">
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/2923/2923987.png"
+            alt="Agriculture Icon"
+          />
+          <h2>Agriculture & Food Security</h2>
+        </div>
+        <p>
+          Climate-resilient farming training. Community seed banks and home
+          gardens.
+        </p>
+      </div>
+
+      <div class="Youth">
+        <div class="YouthHead">
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/2936/2936736.png"
+            alt="Youth Icon"
+          />
+          <h2>Youth Vocational Training</h2>
+        </div>
+        <p>
+          ALO Digital Learning (Computer & IT skills). Tailoring, electrical
+          work, mobile servicing.
+        </p>
+      </div>
+
+      <div class="WASH">
+        <div class="WASHHead">
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/1046/1046857.png"
+            alt="WASH Icon"
+          />
+          <h2>WASH (Water, Sanitation & Hygiene)</h2>
+        </div>
+        <p>
+          Hygiene education for families and schools. Access to safe drinking
+          water and latrines.
+        </p>
+      </div>
+
+      <div class="Lega">
+        <div class="LegaHead">
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/2838/2838694.png"
+            alt="Legal Aid Icon"
+          />
+          <h2>Legal Aid & Rights Awareness</h2>
+        </div>
+        <p>
+          Free legal aid for women and the poor. Connection with national legal
+          aid services.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="get-involved-section ourPartner">
+  <div class="container">
+    <div class="involved-content">
+      <h2 class="section-title">Our Partner</h2>
+      <h2 class="section-logo">
+        <img class="partnerlogo" src="img/mcc.png" alt="" />
+      </h2>
+      <p class="section-description">
+        For over 100 years, people like you have been sharing God's love and
+        compassion for all through the work of MCC. Join us. Make an impact
+        locally and around the world.
+      </p>
+
+      <div class="action-buttons">
+        <a href="https://mcc.org/" class="btn donate-btn">Visit Website</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+ <section class="storys">
+        <h2>Latest Updates</h2>
+        
+        <div class="story-container">
+            <div class="story-track">
+                
+                 <% if (storys.length > 0) { %>
+ <% storys.forEach(function(story) { %>
+        
+	 <div class="storyCard">
+                    <div class="UpdateRight">
+                        <img src="<%= story.image %>">
+                    </div>
+                    <div class="updateLeft">
+                        <span class="date-badge"><%= story.date %></span>
+                        <h3><%= story.title %></h3>
+                        <p><%= story.dec %></p>
+                        <!-- <a href="#" class="read-more">Read more <i class="fas fa-arrow-right"></i></a> -->
+                    </div>
+                </div>
+
+                <!-- <div class="UpdateFlex">
+                <div class="updateLeft">
+                <span class="date-badge"><%= story.date %></span>
+                <h3><%= story.title %></h3>
+                <p><%= story.dec %></p>
+                <a href="#" class="read-more">Read more</a>
+            </div>
+            <div class="UpdateRight">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Digital Learning Center">
+            </div>
+        </div> -->
+    <% }) %>
+<% } else { %>
+    <p>No Story...</p>
+<% } %>
+                
+                
+                
+
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="control-btn" id="pauseBtn"><i class="fas fa-pause"></i></button>
+            <button class="control-btn" id="playBtn"><i class="fas fa-play"></i></button>
+            <button class="control-btn" id="reverseBtn"><i class="fas fa-retweet"></i></button>
+        </div>
+    </section>
+
+
+  <section class="successAndgallary">
+        <div class="container">
+          <div class="main">
+            <div class="success">
+                <img class="successImg" src="https://i.ibb.co.com/JjSns6y1/Whats-App-Image-2025-07-05-at-04-24-50-e4bc0d81.jpg" alt="Success Story">
+                <p class="successdec">"ALO gave me training and seeds. Now I grow vegetables on leased land and earn 8,000–10,000 BDT per month. I can send my children to school."</p>
+                <p class="quote-author">- Rahima Begum, Naogaon</p>
+            </div>
+            
+            <div class="imageGallary">
+                <h3 class="gallery-title">Our Gallery</h3>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img class="gallery-img" src="https://i.ibb.co.com/jv95DWKt/heroBg.jpg" alt="Education Program">
+                        <div class="gallery-caption">Digital Learning Center</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img class="gallery-img" src="https://pouch.jumpshare.com/preview/lylP5MSnjUeuY7TRzDqyNt8KOPb95Agt5YLfdbS3naYbkXUIVBG9ckDe36LmfufIKaaCmHnRzoyePKjTLQWRoSohDymaaCeiV4FP5ACSW5A" alt="Community Meeting">
+                        <div class="gallery-caption">Community Gathering</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img class="gallery-img" src="https://pouch.jumpshare.com/preview/rPoRu-N8TDbFx_xtEp6FBebHQnwxzXeTZEV4XQYOPzoRixg22NRuy-t2YXxQpLaHKaaCmHnRzoyePKjTLQWRocTq66ad9RqgxP2dlYxXcoY" alt="Water Project">
+                        <div class="gallery-caption">Clean Water Initiative</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img class="gallery-img" src="https://i.ibb.co.com/JjSns6y1/Whats-App-Image-2025-07-05-at-04-24-50-e4bc0d81.jpg" alt="Training Session">
+                        <div class="gallery-caption">Vocational Training</div>
+                    </div>
+                </div>
+                <a href="/photos" class="view-more">View more photos <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+        <button class="close-btn" id="closeBtn">&times;</button>
+        <div class="lightbox-content">
+            <img class="lightbox-img" id="lightboxImg" src="" alt="">
+            <p class="lightbox-caption" id="lightboxCaption"></p>
+        </div>
+    </div>
+
+
+
+
+<section class="get-involved-section">
+  <div class="container">
+    <div class="involved-content">
+      <h2 class="section-title">Your Support Can Spark Change</h2>
+      <p class="section-description">
+        Join us as a volunteer, supporter, or donor. Your time or contribution
+        can transform lives and empower futures.
+      </p>
+
+      <div class="action-buttons">
+        <a href="#volunteer" class="btn volunteer-btn">Become a Volunteer</a>
+        <a href="/donet" class="btn donate-btn">Donate Today</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
+
+

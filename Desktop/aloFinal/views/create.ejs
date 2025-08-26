@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Story Form</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .form {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+        
+        .form-header {
+            background: #4e54c8;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .form-header h2 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        
+        .form-header p {
+            opacity: 0.9;
+        }
+        
+        form {
+            padding: 25px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #4e54c8;
+            box-shadow: 0 0 0 3px rgba(78, 84, 200, 0.2);
+        }
+        
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        input[type="submit"] {
+            background: #4e54c8;
+            color: white;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 16px;
+            transition: background 0.3s;
+        }
+        
+        input[type="submit"]:hover {
+            background: #3a3eb3;
+        }
+        
+        .storyesh {
+            padding: 25px;
+            background: #f8f9fa;
+            border-top: 1px solid #eee;
+        }
+        
+        .storyesh > p {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+        }
+        
+        .storyCard {
+            display: flex;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+        }
+        
+        .storyCard:hover {
+            transform: translateY(-5px);
+        }
+        
+        .UpdateRight {
+            flex: 0 0 200px;
+        }
+        
+        .UpdateRight img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .updateLeft {
+            flex: 1;
+            padding: 20px;
+            position: relative;
+        }
+        
+        .date-badge {
+            background: #4e54c8;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+        
+        .updateLeft h3 {
+            margin: 5px 0 15px;
+            color: #333;
+            font-size: 22px;
+            padding-right: 80px;
+        }
+        
+        .updateLeft p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .read-more {
+            color: #4e54c8;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            transition: color 0.3s;
+        }
+        
+        .read-more:hover {
+            color: #3a3eb3;
+        }
+        
+        .read-more i {
+            margin-left: 8px;
+            font-size: 14px;
+        }
+        
+        .form-footer {
+            background: #f1f3ff;
+            padding: 15px 25px;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            .storyCard {
+                flex-direction: column;
+            }
+            
+            .UpdateRight {
+                flex: 0 0 200px;
+                width: 100%;
+            }
+            
+            .updateLeft h3 {
+                padding-right: 0;
+            }
+            
+            .date-badge {
+                position: static;
+                display: inline-block;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form">
+            <div class="form-header">
+                <h2>Create New Story</h2>
+                <p>Fill in the details below to create your story</p>
+            </div>
+            
+            <form action="/create" method="post">
+                <div class="input-group">
+                    <input type="text" name="date" placeholder="Date (e.g., January 1, 2023)" >
+                </div>
+                <div class="input-group">
+                    <input type="text" name="title" placeholder="Story Title" >
+                </div>
+                
+                <div class="input-group">
+                    <input type="text" name="image" placeholder="Image URL" >
+                </div>
+
+                <div class="input-group">
+                    <textarea name="dec" placeholder="Story Description"></textarea>
+                </div>
+                
+                <input type="submit" value="Create Story">
+            </form>
+
+            <div class="storyesh">
+               <div class="storyesh">
+                 <% if (storys.length > 0) { %>
+ <% storys.forEach(function(story) { %>
+        
+	 <div class="storyCard">
+                    <div class="UpdateRight">
+                        <img src="<%= story.image %>">
+                    </div>
+                    <div class="updateLeft">
+                        <span class="date-badge"><%= story.date %></span>
+                        <h3><%= story.title %></h3>
+                        <p><%= story.dec %></p>
+                        <a href="/delete/<%= story.id %>" class="read-more">Delete <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>          
+    <% }) %>
+<% } else { %>
+    <p>No Story...</p>
+<% } %>
+            </div>
+            
+            <div class="form-footer">
+                <p>Your story will be visible on the homepage after creation</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+Lorem ipsum dolor sit amet consectetur adipisicing elit. Praesentium tempora fuga iusto, labore vero minus deserunt possimus incidunt nam modi necessitatibus iure, nemo culpa excepturi cum repellat, ex perspiciatis nobis.

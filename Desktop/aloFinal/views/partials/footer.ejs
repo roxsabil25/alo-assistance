@@ -1,0 +1,169 @@
+ </div>
+     <footer class="contact-footer">
+  <div class="container">
+    
+    <div class="footerFlex">
+        <div class="FulladdressAndPhone">
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fa-solid fa-house"></i>
+              </div>
+              <p>148/2 Munshipara, Bangabaria, Naogaon</p>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fa-solid fa-phone"></i>
+              </div>
+              <p>01712-987 908</p>
+            </div>
+        </div>
+        <div class="copyright">
+    <p>&copy; <span id="year"></span> ALO. All Rights Reserved.</p>
+  </div>
+        <div class="emailAndSocial">
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fa-solid fa-envelope"></i>
+              </div>
+              <p>alo.bd433@gmail.com</p>
+            </div>
+            <div class="socialMedia">
+              <a href="#" class="social-link" aria-label="Facebook">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a href="#" class="social-link" aria-label="YouTube">
+                <i class="fab fa-youtube"></i>
+              </a>
+              <a href="#" class="social-link" aria-label="LinkedIn">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+            </div>
+        </div>
+    </div>
+  </div>
+  
+</footer>
+    <script src="index.js"></script>
+
+     <script>
+  // Auto-update copyright year
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const track = document.querySelector('.story-track');
+            const pauseBtn = document.getElementById('pauseBtn');
+            const playBtn = document.getElementById('playBtn');
+            const reverseBtn = document.getElementById('reverseBtn');
+            
+            // Clone the stories for seamless looping
+            const clone = track.innerHTML;
+            track.innerHTML += clone;
+            
+            // Pause animation
+            pauseBtn.addEventListener('click', () => {
+                track.style.animationPlayState = 'paused';
+            });
+            
+            // Play animation
+            playBtn.addEventListener('click', () => {
+                track.style.animationPlayState = 'running';
+            });
+            
+            // Reverse animation direction
+            reverseBtn.addEventListener('click', () => {
+                if (track.classList.contains('story-track-reverse')) {
+                    track.classList.remove('story-track-reverse');
+                    track.style.animation = 'scroll 30s linear infinite';
+                } else {
+                    track.classList.add('story-track-reverse');
+                    track.style.animation = 'scrollReverse 30s linear infinite';
+                }
+            });
+            
+            // Pause animation when hovering over controls
+            const controls = document.querySelector('.controls');
+            controls.addEventListener('mouseenter', () => {
+                track.style.animationPlayState = 'paused';
+            });
+            
+            controls.addEventListener('mouseleave', () => {
+                track.style.animationPlayState = 'running';
+            });
+        });
+    </script>
+
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Lightbox functionality
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            const lightboxCaption = document.getElementById('lightboxCaption');
+            const closeBtn = document.getElementById('closeBtn');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            
+            // Open lightbox on gallery item click
+            galleryItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const imgSrc = this.querySelector('.gallery-img').src;
+                    const caption = this.querySelector('.gallery-caption').textContent;
+                    
+                    lightboxImg.src = imgSrc;
+                    lightboxCaption.textContent = caption;
+                    lightbox.classList.add('open');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+            
+            // Close lightbox
+            closeBtn.addEventListener('click', function() {
+                lightbox.classList.remove('open');
+                document.body.style.overflow = 'auto';
+            });
+            
+            // Close lightbox when clicking outside
+            lightbox.addEventListener('click', function(e) {
+                if (e.target === lightbox) {
+                    lightbox.classList.remove('open');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            // 3D tilt effect on main container
+            const main = document.querySelector('.main');
+            
+            main.addEventListener('mousemove', function(e) {
+                const x = e.clientX;
+                const y = e.clientY;
+                const rect = main.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+                
+                const rotateY = (x - centerX) / 40;
+                const rotateX = (centerY - y) / 40;
+                
+                main.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+            
+            main.addEventListener('mouseleave', function() {
+                main.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+            });
+        });
+    </script>
+
+
+
+
+
+
+
+
+
+<script src="https://kit.fontawesome.com/c384ea3f58.js" crossorigin="anonymous"></script>
+
+
+</body>
+</html>
