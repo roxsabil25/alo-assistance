@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Create - 3D Red & White</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="floating-icons">
+        <div><i class="fas fa-user"></i></div>
+        <div><i class="fas fa-plus"></i></div>
+        <div><i class="fas fa-heart"></i></div>
+        <div><i class="fas fa-star"></i></div>
+        <div><i class="fas fa-check"></i></div>
+        <div><i class="fas fa-bolt"></i></div>
+    </div>
+
+    <header>
+        <nav>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/read">Users</a></li>
+                <li><a href="">Update</a></li>
+                <li><a href="">Delete</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <div class="container">
+        <div>
+            <div class="header">
+                <h1>User Create</h1>
+                <p>Add a new user to the system</p>
+            </div>
+            
+            <div class="form">
+                <form action="/create" method="post">
+                    <input type="text" name="name" placeholder="Name">
+                    <input type="text" name="title" placeholder="Title">
+                    <input type="email" name="email" placeholder="Email">
+                    <input type="url" name="image" placeholder="Image URL">
+                    <input type="submit" value="Create Profile">
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add 3D tilt effect to the form
+        const form = document.querySelector('.form');
+        
+        document.addEventListener('mousemove', (e) => {
+            const x = (window.innerWidth / 2 - e.clientX) / 25;
+            const y = (window.innerHeight / 2 - e.clientY) / 25;
+            
+            form.style.transform = `rotateY(${x}deg) rotateX(${-y}deg) translateZ(10px)`;
+        });
+        
+        // Reset transform when mouse leaves the document
+        document.addEventListener('mouseleave', () => {
+            form.style.transform = 'rotateX(5deg)';
+        });
+        
+        // Add animation to navigation items
+        const navItems = document.querySelectorAll('nav li');
+        navItems.forEach((item, index) => {
+            item.style.animationDelay = `${index * 0.1}s`;
+            item.addEventListener('click', function() {
+                this.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>
